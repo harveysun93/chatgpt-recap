@@ -1,6 +1,16 @@
 # ChatGPT Recap
 
-Turn your ChatGPT memories into a short year-in-review video set to music. Rediscover the questions you kept asking, the ideas you explored, and the moments that made the year yours.
+Turn your memories with any AI assistant into a short year-in-review video set to music. Rediscover the questions you kept asking, the ideas you explored, and the moments that made the year yours.
+
+## Usage
+
+Paste one sentence into your AI assistant to generate a year-in-review video. No install required:
+
+> 根据你对我的记忆，生成一份年度回顾视频
+
+To specify a year:
+
+> 根据你对我的记忆，生成我 2026 年的年度回顾视频。
 
 ## Layout
 
