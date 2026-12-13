@@ -98,10 +98,10 @@ def main():
     parser.add_argument('--output',type=Path,help='New MP4 file')
     parser.add_argument('--preview',type=Path,help='New 25-frame PNG sheet')
     parser.add_argument('--jobs',type=int,default=3,choices=range(1,9))
-    parser.add_argument('--license',help='License code (or set the RECAP_LICENSE environment variable)')
+    parser.add_argument('--license',help='6-digit license code (or set the RECAP_LICENSE environment variable)')
     args=parser.parse_args()
     if not verify(obtain_code(args.license)):
-        parser.error('Invalid license code. Contact the seller to obtain one.')
+        parser.error('Invalid license code. Enter the 6-digit code from the seller.')
     try:
         args.story=json.loads(args.input.read_text(encoding='utf-8'))
         validate(args.story,json.loads(SAMPLE.read_text(encoding='utf-8')))

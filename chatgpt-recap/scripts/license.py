@@ -10,7 +10,7 @@ import os
 import sys
 
 # SHA-256 hex digest of the issued, normalized license code.
-_LICENSE_HASH = '62c2c0e0fe1a57de544e679645dc81467bd7ef0ba3f3df1a571cb4a6dc2c9b92'
+_LICENSE_HASH = '81b87a2200d0e80e7c7744ba67d3e5cf30317f4fe061093177257c7ad807c529'
 
 ENV_VAR = 'RECAP_LICENSE'
 
@@ -20,10 +20,13 @@ def _normalize(code: str) -> str:
 
 
 def verify(code: str) -> bool:
-    """Return True if the supplied code matches the stored license hash."""
+    """Return True if the supplied code is six digits matching the stored hash."""
     if not code:
         return False
-    digest = hashlib.sha256(_normalize(code).encode('utf-8')).hexdigest()
+    normalized = _normalize(code)
+    if len(normalized) != 6 or not normalized.isdigit():
+        return False
+    digest = hashlib.sha256(normalized.encode('utf-8')).hexdigest()
     return hmac.compare_digest(digest, _LICENSE_HASH)
 
 

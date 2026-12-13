@@ -12,7 +12,7 @@ To specify a year:
 
 > 根据你对我的记忆，生成我 2026 年的年度回顾视频。
 
-Rendering requires a valid license code issued by the seller. Pass it with `--license CODE` or set the `RECAP_LICENSE` environment variable; the renderer aborts if the code is missing or invalid.
+Rendering requires the 6-digit license code issued by the seller. Pass it with `--license CODE` or set the `RECAP_LICENSE` environment variable; the renderer aborts if the code is missing or invalid.
 
 ## Layout
 
