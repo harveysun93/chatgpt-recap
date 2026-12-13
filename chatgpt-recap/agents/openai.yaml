@@ -1,0 +1,13 @@
+interface:
+  display_name: "ChatGPT Recap"
+  short_description: "Turn your ChatGPT memories into a year-in-review video"
+  default_prompt: "根据你对我的记忆，生成一份年度报告视频"
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
