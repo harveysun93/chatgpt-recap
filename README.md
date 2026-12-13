@@ -12,6 +12,14 @@ The skill package lives in the [`chatgpt-recap/`](chatgpt-recap) directory:
 - `assets/icon.svg` — skill icon
 - `scripts/` — renderer, score, film and shader source
 
+## Examples
+
+Sample proof frame grid (nine chapters):
+
+![Example recap proof](examples/example-recap-proof.png)
+
+The matching sample recap video (1080×1920, 78.4s) is attached to the latest [Release](https://github.com/harveysun93/chatgpt-recap/releases) as `HUI-2026-Chroma-EN.mp4`.
+
 ## Requirements
 
 Rendering runs on Linux with Python 3.10+, Pycairo, NumPy, SciPy, g++ with C++17, Fontconfig and FFmpeg (libx264, AAC, ffprobe), plus DM Sans / Liberation Sans and Noto Sans CJK SC for Chinese.
