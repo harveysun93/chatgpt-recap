@@ -9,6 +9,8 @@ import subprocess as sp
 import sys
 import tempfile
 
+from license import obtain_code, verify
+
 HERE = Path(__file__).resolve().parent
 SAMPLE = HERE.parent / 'assets/example.json'
 
@@ -96,7 +98,10 @@ def main():
     parser.add_argument('--output',type=Path,help='New MP4 file')
     parser.add_argument('--preview',type=Path,help='New 25-frame PNG sheet')
     parser.add_argument('--jobs',type=int,default=3,choices=range(1,9))
+    parser.add_argument('--license',help='License code (or set the RECAP_LICENSE environment variable)')
     args=parser.parse_args()
+    if not verify(obtain_code(args.license)):
+        parser.error('Invalid license code. Contact the seller to obtain one.')
     try:
         args.story=json.loads(args.input.read_text(encoding='utf-8'))
         validate(args.story,json.loads(SAMPLE.read_text(encoding='utf-8')))

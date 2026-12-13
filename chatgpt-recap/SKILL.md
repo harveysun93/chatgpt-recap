@@ -43,6 +43,8 @@ Run from the skill directory on Linux with Python 3.10+, Pycairo, NumPy, SciPy, 
 
 Use the prepared story path and unused output names. Run the example only for a requested demo or a smoke test.
 
+The renderer checks a license code before building. Supply it with `--license CODE` or by exporting `RECAP_LICENSE=CODE`; a missing or invalid code aborts before rendering.
+
 ```sh
 /usr/bin/python3 scripts/render.py /path/to/story.json --preview /path/to/proof.png
 /usr/bin/python3 scripts/render.py /path/to/story.json --output /path/to/recap.mp4 --jobs 3
