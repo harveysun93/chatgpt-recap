@@ -20,12 +20,12 @@ The skill package lives in the [`chatgpt-recap/`](chatgpt-recap) directory:
 
 - `SKILL.md` — skill instructions and workflow
 - `agents/openai.yaml` — agent manifest and display metadata
-- `assets/example.json` — fictional structural reference for the nine chapters (generic `AI` / `spark` mark)
+- `assets/example.json` — fictional structural reference for the nine chapters (ChatGPT default)
 - `assets/example-chatgpt.json` — ChatGPT-branded variant
 - `assets/icon.svg` — skill icon
 - `scripts/` — renderer, score, film and shader source
 
-The corner brand mark and label adapt to the assistant: set `brand` to `ChatGPT`, `Claude`, `Gemini`, `豆包`, `Kimi`, `DeepSeek`, or a neutral `AI`, and `mark` to `spark` (generic star, the default), `chatgpt`/`knot`, or `flower`.
+The corner brand mark and label adapt to the assistant. ChatGPT is the default and the fallback (six-stroke knot). For other assistants the brand elements swap: `Claude` (sunburst pinwheel), `Gemini` (four-point sparkle), `豆包` (sprout blob), `Kimi` (crescent moon), `DeepSeek` (ascending fin). Set `brand` and `mark` accordingly; `spark` is a neutral star and `flower` an alternate knot style.
 
 ## Examples
 
