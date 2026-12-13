@@ -19,7 +19,7 @@ Create a personal annual recap when the user asks for a video about their year w
 
 Use the keys and array lengths in `assets/example.json` as a structural reference. The example is a fictional gardener. Replace every narrative field with new copy and never mix sample details into a personal report. GPT prepares the JSON internally. Never require the user to write JSON.
 
-Set `brand` to the assistant the viewer actually used and `mark` to the matching preset. ChatGPT is the default and the fallback: `brand` `ChatGPT` with `mark` `knot` (or `chatgpt`) keeps the original six-stroke knot. For other assistants, swap the brand elements — `brand` `Claude` with `mark` `claude` (sunburst pinwheel), `Gemini` with `gemini` (four-point sparkle), `豆包` with `doubao` (rounded sprout blob), `Kimi` with `kimi` (crescent moon), `DeepSeek` with `deepseek` (ascending fin). Use `spark` for a neutral star when the brand is unknown or mixed, or `flower` for the alternate knot style. `assets/example.json` is the ChatGPT default; `assets/example-chatgpt.json` is the same ChatGPT-branded variant. Set `year` to the four-digit reporting year as a string. Split the theme into four short kinetic lines. End with two lines in one upright sans serif. Keep the title within seven characters. Use short, printable lines without emoji.
+Set `brand` to `ChatGPT`, `mark` to `knot` (or `flower` for the alternate style) and `year` to the four-digit reporting year as a string. Split the theme into four short kinetic lines. End with two lines in one upright sans serif. Keep the title within seven characters. Use short, printable lines without emoji.
 
 | Chapter | Story fields | Writing direction |
 | --- | --- | --- |

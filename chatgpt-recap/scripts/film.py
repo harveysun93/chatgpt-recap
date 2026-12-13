@@ -139,107 +139,6 @@ def ink(m, x, y, h, col, w, t=3, al=0, st=0.02, spacing=None, bold=1, sl=0, font
 def blend(a, b, v):
     return ''.join(('%02x' % round(255 * mix(x, y, sat(v))) for x, y in zip(rgb(a), rgb(b))))
 
-def petal_path(cx, cy, r, ang, curl):
-    """One curved blade swept from the center outward (pinwheel motif)."""
-    ux, uy = cos(ang), sin(ang)
-    vx, vy = -uy, ux
-    def P(t, side):
-        rad = r * t
-        bend = curl * r * sin(pi * t)
-        return (cx + ux * rad + vx * bend * side, cy + uy * rad + vy * bend * side)
-    pts = []
-    for i in range(13):
-        pts.append(P(i / 12, 1))
-    for i in range(12, -1, -1):
-        pts.append(P(i / 12, -1))
-    return pts
-
-# Brand presets: key = normalized brand/mark, value = motif used for the
-# corner brand mark. ChatGPT is the default and the fallback.
-BRANDS = {
-    'chatgpt': 'knot',
-    'knot': 'knot',
-    'claude': 'claude',
-    'gemini': 'gemini',
-    'doubao': 'doubao',
-    '豆包': 'doubao',
-    'kimi': 'kimi',
-    'deepseek': 'deepseek',
-    'flower': 'flower',
-    'spark': 'spark',
-}
-
-def brand_key():
-    return (str(D.get('brand', '')) + '|' + str(D.get('mark', ''))).strip().lower()
-
-def brand_mark():
-    """Resolve the corner brand mark, defaulting to the ChatGPT knot."""
-    b = str(D.get('brand', '')).strip().lower()
-    m = str(D.get('mark', '')).strip().lower()
-    if m in BRANDS:
-        return BRANDS[m]
-    return BRANDS.get(b, 'knot')
-
-def draw_brand_motif(kind, t, col, r, w):
-    """Draw a non-ChatGPT brand mark at the origin, scaled by r."""
-    if kind == 'claude':
-        # 8-blade sunburst pinwheel.
-        for i in range(8):
-            pts = petal_path(0, 0, r * 0.52, i * TAU / 8 + t * 0.05, 0.30)
-            line(pts, col, w * 11.45 / r * 1.15)
-    elif kind == 'gemini':
-        # Concave 4-point sparkle with a small echo sparkle.
-        pts = []
-        for i in range(41):
-            a = i / 40 * TAU
-            rr = r * 0.5 * (abs(cos(a)) ** 0.7 + abs(sin(a)) ** 0.7) * (0.55 + 0.45 * abs(cos(2 * a)))
-            pts.append((rr * cos(a), rr * sin(a)))
-        line(pts, col, w * 11.45 / r * 1.1)
-        with tf(r * 0.32, -r * 0.32):
-            pts2 = [(x * 0.34, y * 0.34) for x, y in pts]
-            line(pts2, col, w * 11.45 / r * 0.8)
-    elif kind == 'doubao':
-        # Friendly rounded blob / sprout.
-        pts = []
-        for i in range(49):
-            a = i / 48 * TAU
-            rr = r * 0.46 * (1 + 0.12 * sin(3 * a + t * 0.4))
-            pts.append((rr * cos(a), rr * sin(a) * 1.06))
-        line(pts, col, w * 11.45 / r * 1.3)
-        line([(0, -r * 0.46), (0, -r * 0.60)], col, w * 11.45 / r * 1.1)
-    elif kind == 'kimi':
-        # Crescent moon with a companion dot.
-        pts = []
-        for i in range(49):
-            a = i / 48 * TAU
-            pts.append((r * 0.46 * cos(a), r * 0.46 * sin(a)))
-        line(pts, col, w * 11.45 / r * 1.2)
-        with tf(r * 0.10, 0):
-            bg_pts = []
-            for i in range(49):
-                a = i / 48 * TAU
-                bg_pts.append((r * 0.40 * cos(a), r * 0.40 * sin(a)))
-            line(bg_pts, col, w * 11.45 / r * 1.0)
-        circle(r * 0.34, -r * 0.30, r * 0.05, col)
-    elif kind == 'deepseek':
-        # Ascending fin / wave.
-        pts = []
-        for i in range(41):
-            tt = i / 40
-            x = -r * 0.5 + r * tt
-            y = r * 0.35 - r * 0.7 * sin(tt * pi * 0.85)
-            pts.append((x, y))
-        line(pts, col, w * 11.45 / r * 1.25)
-        line([(r * 0.18, -r * 0.20), (r * 0.5, -r * 0.42)], col, w * 11.45 / r * 1.0)
-    else:  # spark — neutral six-point star
-        pts = []
-        for i in range(97):
-            a = i / 96 * TAU
-            rr = r * 0.42 * (0.7 + 0.3 * abs(sin(3 * a)))
-            pts.append((rr * cos(a), rr * sin(a)))
-        line(pts, col, w * 11.45 / r * 1.1)
-
-
 def knotpath(z, kind, p):
     if kind == 0 and D['mark'] == 'flower':
         kind = 2
@@ -280,18 +179,6 @@ def knotpath(z, kind, p):
         return (0, -3.24 - 7.51 * z)
 
 def shape(t, x, y, r, col, a=0, b=None, m=0, rot=0, spin=0, apart=0, w=5, show=1, chaos=0, echo=0):
-    # The corner brand mark (shape type 0 with no motion) swaps to the
-    # viewer's assistant. ChatGPT stays the default knot.
-    if a == 0 and m == 0 and (b in (None, 0)) and chaos == 0 and echo == 0 and apart == 0 and spin == 0:
-        mark = brand_mark()
-        if mark == 'knot':
-            pass  # native six-stroke knot below
-        elif mark == 'flower':
-            a = 2
-        else:
-            with tf(x, y, rot):
-                draw_brand_motif(mark, t, col, r, w)
-            return
     m = sat(m)
     b = b if b != None else a
     pts = []

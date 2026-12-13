@@ -3,32 +3,147 @@
   "mark": "knot",
   "year": "2026",
   "title": "YOU",
-  "theme": ["Small", "steps.", "Wider", "world."],
-  "closing": ["Go slowly.", "Look closer."],
-  "keywords": ["Soil", "Seeds", "Rooftops", "Basil", "Rain", "Friends", "Sundays", "Soup", "Sharing"],
+  "theme": [
+    "Small",
+    "steps.",
+    "Wider",
+    "world."
+  ],
+  "closing": [
+    "Go slowly.",
+    "Look closer."
+  ],
+  "keywords": [
+    "Soil",
+    "Seeds",
+    "Rooftops",
+    "Basil",
+    "Rain",
+    "Friends",
+    "Sundays",
+    "Soup",
+    "Sharing"
+  ],
   "features": [
-    ["City", "Gardener", "First greens", "You turned a windowsill into a herb bed."],
-    ["Rain", "Watcher", "A new ritual", "You learned to spot a coming shower."],
-    ["Home", "Cook", "Sunday soup", "You built a recipe around one leaf."],
-    ["Seed", "Keeper", "Next season", "You saved the last beans for spring."],
-    ["Table", "Host", "Extra chairs", "You made room for neighbors at dinner."]
+    [
+      "City",
+      "Gardener",
+      "First greens",
+      "You turned a windowsill into a herb bed."
+    ],
+    [
+      "Rain",
+      "Watcher",
+      "A new ritual",
+      "You learned to spot a coming shower."
+    ],
+    [
+      "Home",
+      "Cook",
+      "Sunday soup",
+      "You built a recipe around one leaf."
+    ],
+    [
+      "Seed",
+      "Keeper",
+      "Next season",
+      "You saved the last beans for spring."
+    ],
+    [
+      "Table",
+      "Host",
+      "Extra chairs",
+      "You made room for neighbors at dinner."
+    ]
   ],
   "questions": [
-    ["Space", "What", "fits on", "a sill?"],
-    ["Patience", "How", "long until", "it sprouts?"],
-    ["Flavor", "What", "goes with", "basil?"],
-    ["Community", "Who", "could join", "us next?"]
+    [
+      "Space",
+      "What",
+      "fits on",
+      "a sill?"
+    ],
+    [
+      "Patience",
+      "How",
+      "long until",
+      "it sprouts?"
+    ],
+    [
+      "Flavor",
+      "What",
+      "goes with",
+      "basil?"
+    ],
+    [
+      "Community",
+      "Who",
+      "could join",
+      "us next?"
+    ]
   ],
-  "mix": ["Old jars", "Red clay", "Quiet rain", "Warm soup", "Linen", "Sunlight", "Long meals"],
-  "statement": ["Your favorite detail?", "Dirt", "under your", "nails."],
-  "refrains": ["Try a seed.", "Give it time.", "Taste it.", "Add basil.", "Make extra.", "Pull up a chair."],
-  "aside": ["There", "is always", "room."],
-  "transformation": ["One small pot", "A shared meal", "You turn patience into hospitality."],
-  "identity": ["The", "Table", "Builder", "Rooted", "and open.", "You notice small changes.", "You remember who likes mint.", "You make people feel at home."],
+  "mix": [
+    "Old jars",
+    "Red clay",
+    "Quiet rain",
+    "Warm soup",
+    "Linen",
+    "Sunlight",
+    "Long meals"
+  ],
+  "statement": [
+    "Your favorite detail?",
+    "Dirt",
+    "under your",
+    "nails."
+  ],
+  "refrains": [
+    "Try a seed.",
+    "Give it time.",
+    "Taste it.",
+    "Add basil.",
+    "Make extra.",
+    "Pull up a chair."
+  ],
+  "aside": [
+    "There",
+    "is always",
+    "room."
+  ],
+  "transformation": [
+    "One small pot",
+    "A shared meal",
+    "You turn patience into hospitality."
+  ],
+  "identity": [
+    "The",
+    "Table",
+    "Builder",
+    "Rooted",
+    "and open.",
+    "You notice small changes.",
+    "You remember who likes mint.",
+    "You make people feel at home."
+  ],
   "reflection": [
-    ["You began with", "a spare", "windowsill."],
-    ["What grew there", "went beyond", "the pot."],
-    ["It filled", "a table."]
+    [
+      "You began with",
+      "a spare",
+      "windowsill."
+    ],
+    [
+      "What grew there",
+      "went beyond",
+      "the pot."
+    ],
+    [
+      "It filled",
+      "a table."
+    ]
   ],
-  "next": ["Plant something new.", "Save a few seeds.", "Invite one more friend."]
+  "next": [
+    "Plant something new.",
+    "Save a few seeds.",
+    "Invite one more friend."
+  ]
 }
