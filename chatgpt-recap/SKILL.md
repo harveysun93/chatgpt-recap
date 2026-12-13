@@ -5,7 +5,7 @@ description: Turn your ChatGPT memories into a short year-in-review video set to
 
 # ChatGPT Recap
 
-Create a personal annual recap when the user asks for a video about their year with ChatGPT. Use the year they name, or the current year by default. Respond in their language. Render in Chinese or English to match the request. For other languages, ask which of the two they prefer.
+Create a personal annual recap when the user asks for a video about their year with an AI assistant (ChatGPT, Claude, Gemini, 豆包, Kimi, DeepSeek, etc.). Use the year they name, or the current year by default. Respond in their language. Render in Chinese or English to match the request. For other languages, ask which of the two they prefer.
 
 ## Find the story
 
@@ -19,7 +19,7 @@ Create a personal annual recap when the user asks for a video about their year w
 
 Use the keys and array lengths in `assets/example.json` as a structural reference. The example is a fictional gardener. Replace every narrative field with new copy and never mix sample details into a personal report. GPT prepares the JSON internally. Never require the user to write JSON.
 
-Set `brand` to `ChatGPT`, `mark` to `knot` and `year` to the four-digit reporting year as a string. Split the theme into four short kinetic lines. End with two lines in one upright sans serif. Keep the title within seven characters. Use short, printable lines without emoji.
+Set `brand` to the assistant the viewer actually used — `ChatGPT`, `Claude`, `Gemini`, `豆包`, `Kimi`, `DeepSeek`, or a neutral `AI` when the brand is unknown or mixed. Choose `mark` to match: `spark` (a generic six-point star, the default for any non-ChatGPT assistant), `chatgpt` or `knot` (the ChatGPT knot), or `flower`. `assets/example.json` is the generic `AI`/`spark` default; `assets/example-chatgpt.json` is the ChatGPT-branded variant. Set `year` to the four-digit reporting year as a string. Split the theme into four short kinetic lines. End with two lines in one upright sans serif. Keep the title within seven characters. Use short, printable lines without emoji.
 
 | Chapter | Story fields | Writing direction |
 | --- | --- | --- |

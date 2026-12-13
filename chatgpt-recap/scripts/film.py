@@ -142,6 +142,12 @@ def blend(a, b, v):
 def knotpath(z, kind, p):
     if kind == 0 and D['mark'] == 'flower':
         kind = 2
+    if kind == 0 and D['mark'] == 'spark':
+        # Neutral generic-assistant mark: a rounded six-point star whose
+        # height breathes with the phase, replacing the ChatGPT knot.
+        a = TAU * z
+        r = 6.9 + 2.6 * abs(sin(3 * a)) + 0.5 * p
+        return (r * cos(a), -6.2 + r * sin(a))
     if kind == 0:
         d = z * 25.8
         if d < 8.66025:

@@ -39,8 +39,8 @@ def validate(data, shape, key='story'):
             raise ValueError(f'{key}: shorten to {limit} characters')
         if key=='year' and not (len(data)==4 and data.isascii() and data.isdigit() and 1000<=int(data)<=9998):
             raise ValueError('year: expected four digits from 1000 to 9998')
-        if key=='mark' and data not in ('flower','knot'):
-            raise ValueError('mark: choose flower or knot')
+        if key=='mark' and data not in ('flower','knot','spark','chatgpt'):
+            raise ValueError('mark: choose flower, knot, spark or chatgpt')
 
 def sheet(path):
     import film as f
